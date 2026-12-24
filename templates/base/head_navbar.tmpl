@@ -231,3 +231,16 @@
 
 {{template "base/navbar_drawer" .}}
 <script src="{{AssetUrlPrefix}}/js/navbar-drawer.js" defer></script>
+{{/* Forgejo 17 answers a sign-out with a redirect. A link-action request expects JSON and reports a network error, so
+the sign-out links submit a normal form, as Forgejo's own header does. */}}
+{{if .IsSigned}}
+<form id="logout-user-action" action="{{AppSubUrl}}/user/logout" method="POST" class="tw-hidden"></form>
+<script>
+	document.addEventListener("click", (event) => {
+		if (!event.target.closest?.('[data-url$="/user/logout"]')) return;
+		event.preventDefault();
+		event.stopImmediatePropagation();
+		document.getElementById("logout-user-action").submit();
+	}, true);
+</script>
+{{end}}
