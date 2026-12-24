@@ -38,6 +38,8 @@ copyright and attribution information.
 > Because the project uses new CSS features, ensure styles are applied correctly by keeping Chrome/Edge >= 120,
 > Firefox >= 121, Safari >= 16.5
 
+For the Carbon look, go straight to [Carbon](#carbon). The steps below install the GitHub themes without it.
+
 Choose one of the following ways to obtain the assets:
 
 - Download the packaged archives from the
@@ -262,19 +264,53 @@ See the [screenshots](docs/README.md).
 - Home for signed-in users: search and tiles of their latest repositories. Without any activity it shows the latest
   public commits.
 
-It needs the [themes](#themes) and the [templates](#templates-optional).
+#### Install
 
-1. Build the assets with `bun install && bash .github/actions/build-release-assets/package.sh`.
-2. Extract `dist/theme-github-base.tar.gz` into `<forgejo-data>/public/assets/css`, then
-   `dist/theme-github-templates.tar.gz` and `dist/theme-carbon.tar.gz`, in this order, into `<forgejo-data>`. If you use
-   `dist/theme-github-wording.tar.gz`, extract it after the templates.
-3. Set the themes in `app.ini` and restart Forgejo:
+`forgejo-carbon-theme.tar.gz` from the
+[latest release](https://github.com/motangpuar/forgejo-carbon-theme/releases/latest) holds everything: the Carbon
+themes, the GitHub themes and the templates.
 
-```ini
-[ui]
-THEMES = carbon-auto, carbon-light, carbon-dark, github-auto, github-light, github-dark
-DEFAULT_THEME = carbon-auto
+> [!IMPORTANT]
+>
+> The templates change the layout for everyone on the instance, and they are made for Forgejo 17. Back up your `public`
+> and `templates` directories first: files with the same name are overwritten.
+
+1. Download `forgejo-carbon-theme.tar.gz` and extract it. You get two folders, `public` and `templates`.
+2. Copy both into `<forgejo-data>`, the directory that holds `conf/app.ini`, and merge them with the folders already
+   there. Forgejo must be able to read the files.
+3. Set the themes in `conf/app.ini`:
+
+   ```ini
+   [ui]
+   THEMES = carbon-auto, carbon-light, carbon-dark, github-auto, github-light, github-dark
+   DEFAULT_THEME = carbon-auto
+   ```
+
+4. Restart Forgejo.
+
+If Forgejo runs in Docker, this does steps 1 and 2 in one go, where `forgejo` is the name of your container:
+
+```bash
+curl -fL https://github.com/motangpuar/forgejo-carbon-theme/releases/latest/download/forgejo-carbon-theme.tar.gz \
+  | docker exec -i forgejo sh -c 'tar -xzof - -C "$GITEA_CUSTOM"'
 ```
+
+People who already have an account may need to choose Carbon under Settings > Appearance.
+
+To update, repeat steps 1, 2 and 4. Before you move to another major version of Forgejo, check that a release of this
+theme supports it. If a page breaks after an upgrade, move the `templates` directory away and restart.
+
+#### Build It Yourself
+
+With Bun 1.3.14 or above, this writes the same archive to `dist`:
+
+```bash
+git clone https://github.com/motangpuar/forgejo-carbon-theme.git
+cd forgejo-carbon-theme
+bun install && bash .github/actions/build-release-assets/package.sh
+```
+
+#### Notes
 
 The home page for visitors shows when `[server] LANDING_PAGE` is `home`, the default. Its code search needs
 `[indexer] REPO_INDEXER_ENABLED = true`. The banners belong to the Carbon themes: readers who choose a GitHub theme see

@@ -1,0 +1,43 @@
+name: Carbon Release
+
+# Pushing a tag such as carbon-1.0.0 builds the theme and publishes a release with one archive to install.
+on:
+  push:
+    tags:
+      - "carbon-*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: carbon-release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # The footer shows the version of the GitHub theme, which the build reads from the tags.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Build release assets
+        uses: ./.github/actions/build-release-assets
+
+      - name: Test
+        run: bun vitest --run
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --verify-tag --latest \
+              --title "Forgejo Carbon Theme ${TAG#carbon-}" \
+              --notes "To install or update, follow the [README](https://github.com/$GITHUB_REPOSITORY/blob/$TAG/README.md#carbon). It names the Forgejo version this was tested on."
+          fi
+          gh release upload "$TAG" dist/forgejo-carbon-theme.tar.gz --clobber
