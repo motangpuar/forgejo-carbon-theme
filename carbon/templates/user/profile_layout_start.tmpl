@@ -1,0 +1,15 @@
+{{/* templates/user/profile_layout_start.tmpl with a dark banner. */}}
+<div role="main" aria-label="{{.Title}}" class="page-content user profile github-profile">
+	<div class="carbon-band">
+		<div class="profile-container">
+			<h1>{{.ContextUser.DisplayName}}</h1>
+			{{if .ContextUser.Description}}<p>{{.ContextUser.Description}}</p>{{end}}
+		</div>
+	</div>
+	<div class="profile-container">
+		{{template "base/alert" .}}
+		<div class="profile-layout">
+			<aside class="profile-sidebar" aria-label="{{ctx.Locale.Tr "settings.profile"}}">
+				{{template "shared/user/profile_big_avatar" .}}
+			</aside>
+			<div class="profile-content">

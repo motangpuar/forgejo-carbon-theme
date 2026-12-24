@@ -1,0 +1,48 @@
+{{/* Home for visitors, laid out as the GitHub home. Signed-in users get their dashboard. carbon-home.js fills in the lists. */}}
+{{template "base/head" .}}
+<div role="main" aria-label="{{ctx.Locale.Tr "home"}}" class="page-content home carbon">
+	<div class="carbon-band">
+		<div class="carbon-in">
+			<h1>{{AppDisplayName}}</h1>
+			<p>{{MetaDescription}}</p>
+			<form class="carbon-search ignore-dirty" action="{{AppSubUrl}}/explore/code" method="get" role="search">
+				<input type="search" name="q" required maxlength="255" placeholder="Search code and repositories" aria-label="Search code and repositories">
+				<button type="submit">Search code</button>
+				<button type="submit" formaction="{{AppSubUrl}}/explore/repos">Search repositories</button>
+			</form>
+		</div>
+	</div>
+	<div class="carbon-in carbon-cols" id="carbon-home" data-base="{{AppSubUrl}}">
+		<div class="carbon-side">
+			<section>
+				<h2>Repositories</h2>
+				<input type="search" placeholder="Find a repository" aria-label="Find a repository">
+				<ul data-list="repos"></ul>
+			</section>
+		</div>
+		<div>
+			<section>
+				<h2>Recently updated</h2>
+				<ul class="carbon-tiles" data-list="recent"><li class="carbon-note">Loading</li></ul>
+			</section>
+			<section>
+				<h2>Latest commits</h2>
+				<div class="carbon-feed" data-list="commits"><p class="carbon-note">Loading</p></div>
+			</section>
+			<noscript><p><a href="{{AppSubUrl}}/explore/repos">List of repositories</a></p></noscript>
+		</div>
+		<div class="carbon-rail">
+			<section class="carbon-owner" hidden>
+				<img alt="" data-owner="avatar">
+				<strong data-owner="name"></strong>
+				<ul class="carbon-links">
+					<li><a data-owner="link">All repositories</a></li>
+				</ul>
+			</section>
+			<section hidden><h2>Languages</h2><ul class="carbon-langs" data-list="languages"></ul></section>
+			<section hidden><h2>Container images</h2><ul class="carbon-links" data-list="images"></ul></section>
+		</div>
+	</div>
+</div>
+<script type="module" src="{{AssetUrlPrefix}}/js/carbon-home.js"></script>
+{{template "base/footer" .}}

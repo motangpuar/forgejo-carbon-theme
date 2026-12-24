@@ -14,6 +14,12 @@ A Forgejo theme that pursues GitHub style not only in colors but also in styling
 
 ![Dashboard](.github/assets/screenshots/dashboard.png)
 
+> [!NOTE]
+>
+> This fork adds an optional **IBM Carbon look** on the `carbon` branch, on top of release 1.9.0. See [Carbon](#carbon).
+> Everything else is the work of
+> [whereareiam/forgejo-github-theme](https://github.com/whereareiam/forgejo-github-theme).
+
 ## Compatibility
 
 This project is a Forgejo-focused fork of [Gitea GitHub Theme](https://github.com/lutinglt/gitea-github-theme). It
@@ -247,6 +253,40 @@ overview. It covers every language Forgejo enables by default; readers in any ot
 
 Each templates update restores Forgejo's wording, so extract `theme-github-wording.tar.gz` again after it. To remove the
 add-on, extract `theme-github-templates.tar.gz` again and restart Forgejo.
+
+### Carbon
+
+The Carbon pack restyles the theme after the [IBM Carbon Design System](https://carbondesignsystem.com): black header,
+square corners, IBM Plex, one blue. It is not made or endorsed by IBM. Tested on Forgejo 17.0.5.
+
+| Explore, light                                                  | Repository, dark                                               |
+| --------------------------------------------------------------- | -------------------------------------------------------------- |
+| ![Explore](.github/assets/screenshots/carbon-explore-light.png) | ![Repository](.github/assets/screenshots/carbon-repo-dark.png) |
+
+- Dark banners with Plex Serif titles on Home, Explore, profiles, repositories, issues, pull requests and milestones.
+- Home for visitors: search, public repositories, latest commits, languages and container images.
+- Home for signed-in users: search and tiles of their latest repositories. Without any activity it shows the latest
+  public commits.
+
+It needs the [themes](#themes) and the [templates](#templates-optional).
+
+1. Build the assets with `bun install && bash .github/actions/build-release-assets/package.sh`.
+2. Extract `dist/theme-github-base.tar.gz` into `<forgejo-data>/public/assets/css`, then
+   `dist/theme-github-templates.tar.gz` and `dist/theme-carbon.tar.gz`, in this order, into `<forgejo-data>`. If you use
+   `dist/theme-github-wording.tar.gz`, extract it after the templates.
+3. Set the themes in `app.ini` and restart Forgejo:
+
+```ini
+[ui]
+THEMES = carbon-auto, carbon-light, carbon-dark, github-auto, github-light, github-dark
+DEFAULT_THEME = carbon-auto
+```
+
+The home page for visitors shows when `[server] LANDING_PAGE` is `home`, the default. Its code search needs
+`[indexer] REPO_INDEXER_ENABLED = true`. The banners belong to the Carbon themes: readers who choose a GitHub theme see
+the titles without them.
+
+The sources are in [`carbon`](carbon). `scripts/assembleCarbon.ts` builds them into `dist/carbon`.
 
 ## Screenshots
 

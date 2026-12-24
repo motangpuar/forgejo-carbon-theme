@@ -41,3 +41,6 @@ tar -zcf dist/theme-github-templates.tar.gz -C "$template_stage" templates publi
 
 # The optional GitHub wording replaces one template of the pack, so it extracts over it.
 tar -zcf dist/theme-github-wording.tar.gz -C dist/github-wording templates
+
+# The optional Carbon look extracts over the base themes and the templates.
+tar -zcf dist/theme-carbon.tar.gz -C dist/carbon templates public

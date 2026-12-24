@@ -1,0 +1,1141 @@
+/* IBM Carbon look on top of the GitHub theme: IBM Plex, square corners. Colour marks links, actions and status only.
+   scripts/assembleCarbon.ts puts tokens-dark.css in place of each dark-tokens rule. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/IBMPlexSans-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Serif";
+  src: url("../fonts/IBMPlexSerif-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Serif";
+  src: url("../fonts/IBMPlexSerif-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Serif";
+  src: url("../fonts/IBMPlexSerif-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/IBMPlexSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/IBMPlexSans-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/IBMPlexMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/IBMPlexMono-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --fonts-proportional: "IBM Plex Sans", "Noto Sans", Arial, sans-serif;
+  --carbon-serif: "IBM Plex Serif", Georgia, serif;
+  --fonts-monospace: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --border-radius: 0;
+  --border-radius-medium: 0;
+  --border-radius-large: 0;
+  --color-nav-bg: #161616;
+  --color-nav-text: #f4f4f4;
+  --color-nav-hover-bg: #333333;
+  --github-button-primary-bgColor-rest: #0f62fe;
+  --github-button-primary-bgColor-hover: #0050e6;
+  --github-button-primary-bgColor-active: #002d9c;
+  --github-button-primary-bgColor-disabled: #c6c6c6;
+  --github-button-primary-fgColor-disabled: #6f6f6f;
+  --github-button-primary-borderColor-rest: transparent;
+  --github-button-primary-borderColor-hover: transparent;
+  --github-button-primary-borderColor-disabled: transparent;
+  --github-button-primary-shadow-selected: none;
+  --theme-primary-button-shadow: none;
+  --github-underlineNav-borderColor-active: #0f62fe;
+  --github-shadow-resting-small: none;
+  --github-shadow-resting-medium: none;
+  --github-shadow-inset: none;
+  --github-shadow-floating-small: 0 2px 6px #0000004d;
+}
+
+/* Header: the dark IBM shell bar in both modes. The panels that open from it are dark too. */
+#navbar,
+.repository-tab-nav,
+.profile-global-header,
+#navbar-drawer {
+  @dark-tokens;
+  color: #f4f4f4;
+}
+#navbar {
+  background: #161616;
+  border-bottom: 1px solid #393939;
+  min-height: 48px;
+}
+.profile-global-header {
+  background: #161616;
+}
+
+/* Corners that the base theme sets in pixels. Tags, avatars and switches stay round, as in Carbon. */
+#navbar .ui.dropdown > .menu,
+#navbar .dropdown > .content,
+.theme-dropdown-panel,
+.ui.floating.dropdown > .menu,
+.ui.dropdown .menu,
+.ui.dropdown .scrolling.menu,
+.ui.modal,
+.ui.modal > *,
+dialog,
+dialog > article,
+dialog > article > header,
+dialog .actions,
+.ui.modal .actions,
+.tippy-box,
+.theme-hovercard,
+.theme-menu-popover,
+.theme-menu-popover > :is(label, a, button),
+code.inline-code-block,
+.repo-file-picker-results,
+.repo-code-dropdown > .content,
+.language-stats,
+.diff-expand-file,
+.diff-search-navigation .btn,
+#project-board .project-column,
+#project-board .issue-card,
+.github-project-panel-sheet,
+.github-home-organizations .ui.avatar,
+.notification-filters > a,
+.markup code,
+.markup kbd,
+.theme-branch-bar,
+.heatmap-container > div {
+  border-radius: 0 !important;
+}
+
+/* Type: light large headings, tabular figures in lists. */
+body {
+  letter-spacing: 0.01em;
+}
+.markup h1,
+.markup h2,
+.page-content > .ui.container > h1 {
+  font-weight: 400;
+}
+/* Plex Serif: banner titles, headings of READMEs and other rendered files. */
+.carbon-band h1,
+.repository-content-header .flex-item-title,
+.repository-content-header .flex-item-title a,
+.file-view.markup :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--carbon-serif) !important;
+}
+.markup h1 {
+  font-size: 2rem;
+}
+.markup h2 {
+  font-size: 1.5rem;
+}
+.commit-list,
+.repo-files-table,
+#repo-files-table,
+.flex-list {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fields: filled, with a rule below. */
+.ui.input > input,
+.ui.form input:not([type="checkbox"], [type="radio"], [type="file"], [type="submit"]),
+.ui.form textarea,
+.ui.selection.dropdown {
+  background-color: var(--color-input-background) !important;
+  border-color: transparent transparent var(--color-input-border) !important;
+  box-shadow: none !important;
+}
+.ui.input > input:focus,
+.ui.form input:focus,
+.ui.form textarea:focus {
+  outline: 2px solid var(--carbon-focus) !important;
+  outline-offset: -2px;
+}
+.ui.button:focus-visible,
+.button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--carbon-focus);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+/* The base theme fades the footer to 30 percent. */
+.page-footer.github-footer .footer-main {
+  opacity: 1 !important;
+}
+
+/* Links read as links in text. */
+.markup a:not(.anchor):hover,
+.flex-item-title a:hover {
+  text-decoration: underline;
+}
+.markup blockquote {
+  border-inline-start: 3px solid #0f62fe;
+}
+.markup table th {
+  background: var(--color-active);
+  font-weight: 600;
+}
+
+/* Dark banner that opens the front page, the explore pages and profiles. */
+.carbon-band {
+  @dark-tokens;
+  background: #161616;
+  color: #f4f4f4;
+}
+.carbon-band h1 {
+  font-size: clamp(2rem, 4vw, 2.625rem);
+  line-height: 1.2;
+  font-weight: 300;
+  margin: 0;
+  padding-block: 40px 32px;
+}
+.carbon-band p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: -20px 0 32px;
+  color: #c6c6c6;
+}
+.carbon-band .secondary-nav {
+  background: none !important;
+  border: 0 !important;
+}
+.page-content.explore .carbon-band overflow-menu.secondary-nav {
+  width: min(1280px, 100% - 64px) !important;
+  margin: 0 auto !important;
+  padding-inline: 0 !important;
+}
+.page-content.explore .carbon-band .overflow-menu-items {
+  justify-content: flex-start;
+  padding: 0;
+}
+.page-content.explore .carbon-band .overflow-menu-items > .item:first-child {
+  margin-left: -8px !important;
+}
+.page-content.user.profile > .carbon-band > div {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+.page-content.user.profile .profile-container {
+  padding-top: 0;
+  margin-top: 0;
+}
+.page-content.user.profile .profile-sidebar {
+  margin-top: 0;
+  padding-top: 0;
+}
+.profile-sidebar #profile-avatar-card {
+  margin-top: 0 !important;
+}
+.page-content.user.profile .profile-sidebar #profile-avatar-card > .profile-avatar-name {
+  display: none !important;
+}
+.page-content.explore,
+.page-content.user.profile {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+.page-content.explore > .carbon-band {
+  margin: 0 0 24px;
+}
+.page-content.user.profile > .carbon-band {
+  margin: 0 0 32px;
+}
+
+/* Repository lists as filled tiles. The whole tile opens the repository. */
+.page-content.explore.repositories > .ui.container > .flex-list:not(#activity-feed),
+.page-content.explore.users > .ui.container > .flex-list,
+.page-content.user.profile .profile-repositories.flex-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1px;
+}
+.page-content.explore > .ui.container > .flex-list > .flex-item,
+.page-content.user.profile .profile-repositories > .flex-item {
+  position: relative;
+  min-height: 160px;
+  margin: 0;
+  padding: 16px 16px 48px;
+  background: var(--carbon-tile);
+  border: 0 !important;
+}
+.page-content.explore > .ui.container > .flex-list > .flex-item:hover,
+.page-content.user.profile .profile-repositories > .flex-item:hover {
+  background: var(--carbon-tile-hover);
+}
+.page-content.explore > .ui.container > .flex-list > .flex-item::after,
+.page-content.user.profile .profile-repositories > .flex-item::after {
+  content: "\2192";
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--carbon-link);
+}
+.page-content.explore.repositories .flex-item-leading {
+  display: none;
+}
+.page-content:is(.explore.repositories, .user.profile) .flex-item-header {
+  display: block;
+}
+.page-content:is(.explore.repositories, .user.profile) .flex-item-title {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  font-weight: 400;
+  gap: 4px !important;
+}
+.page-content:is(.explore.repositories, .user.profile) .flex-item-title a.name {
+  font-size: 1.125rem !important;
+  font-weight: 400 !important;
+  color: var(--color-text) !important;
+}
+.page-content.explore.repositories .flex-item-title a.name:first-child:not(:only-of-type) {
+  color: var(--color-text-light-1) !important;
+}
+.page-content:is(.explore.repositories, .user.profile) .flex-item-title a.name:last-of-type::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.page-content:is(.explore.repositories, .user.profile) .flex-item-body {
+  font-size: 0.875rem;
+  line-height: 1.43;
+  color: var(--color-text-light-1);
+}
+.page-content:is(.explore.repositories, .user.profile) .flex-item-trailing {
+  position: absolute !important;
+  left: 16px;
+  right: 48px;
+  bottom: 14px;
+  margin: 0;
+  justify-content: flex-start;
+  font-size: 0.75rem !important;
+  color: var(--color-text-light-1);
+}
+.page-content:is(.explore.repositories, .user.profile) .flex-item-trailing > a {
+  z-index: 1;
+}
+
+/* Search row of those lists: one 48 pixel bar. */
+.page-content.explore #repo-search-form .ui.input > input,
+.page-content.explore #repo-search-form .ui.input > .button,
+.profile-repo-toolbar .theme-search-field {
+  height: 48px;
+}
+.profile-repo-toolbar .theme-search-field {
+  display: flex;
+  align-items: center;
+}
+.profile-repo-toolbar .theme-search-field input {
+  height: 100%;
+  background: none !important;
+  border: 0 !important;
+}
+.page-content.explore #repo-search-form {
+  align-items: stretch !important;
+}
+.page-content.explore #repo-search-form > .ui.dropdown {
+  display: flex;
+  align-items: center;
+  margin: 0 !important;
+}
+.page-content.explore #repo-search-form :is(.ui.button, .ui.dropdown),
+.profile-repo-toolbar :is(summary, button, a).theme-control {
+  min-height: 48px;
+  padding-inline: 16px;
+  border-color: transparent;
+}
+.profile-repo-toolbar .theme-search-field {
+  background: var(--carbon-tile);
+  border: 0;
+  border-bottom: 1px solid var(--color-input-border);
+}
+.profile-repo-toolbar {
+  border-bottom: 0 !important;
+}
+
+/* Profile side panel: a tile with a square picture. */
+.profile-sidebar #profile-avatar-card {
+  background: var(--carbon-tile) !important;
+}
+.page-content.user.profile #profile-avatar-card #profile-avatar img.ui.avatar {
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  width: 100%;
+  height: auto;
+}
+.profile-sidebar #profile-avatar-card > :not(#profile-avatar) {
+  padding-inline: 16px !important;
+}
+.profile-sidebar #profile-avatar-card > .extra.content {
+  padding-bottom: 16px !important;
+}
+
+/* Repository: dark banner with the name. */
+.repository-content-header {
+  @dark-tokens;
+  background: #161616;
+  color: #f4f4f4;
+  margin: 0 0 32px !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.repository-content-header > .ui.container {
+  padding-block: 32px !important;
+  border: 0 !important;
+}
+.repository-content-header .repo-header {
+  align-items: center;
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.repository-content-header .flex-item-title,
+.repository-content-header .flex-item-title a {
+  font-size: clamp(1.75rem, 4vw, 2.625rem) !important;
+  line-height: 1.2 !important;
+  font-weight: 300 !important;
+  color: #f4f4f4 !important;
+}
+.repository-content-header .repository-content-avatar,
+.repository-content-header .repository-content-avatar img {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 0 !important;
+}
+.repository-content-header .flex-item {
+  gap: 16px !important;
+}
+.repository-content-header .theme-control {
+  min-height: 40px;
+  padding-inline: 16px;
+  border-color: transparent !important;
+}
+
+/* Repository: files as a Carbon data table. The toolbar joins the table; the last commit is the table header. */
+.repo-home-filelist > .repo-button-row {
+  margin: 0 !important;
+  gap: 0;
+}
+.repo-grid-filelist-sidebar > .repo-home-filelist > .repo-button-row {
+  background: var(--carbon-tile);
+  min-height: 48px;
+  padding: 0 !important;
+}
+.repo-grid-filelist-sidebar .repo-button-row :is(.repo-button-row-left, .repo-button-row-right) {
+  gap: 0 !important;
+  align-items: stretch;
+  min-height: 48px;
+}
+.repo-grid-filelist-sidebar .repo-button-row :is(.js-branch-tag-selector, .repo-file-picker, .repo-code-dropdown) {
+  display: flex;
+  align-items: stretch;
+}
+.repo-grid-filelist-sidebar
+  .repo-button-row
+  :is(
+    .js-branch-tag-selector > *,
+    .js-branch-tag-selector .button,
+    .js-branch-tag-selector summary,
+    #new-pull-request,
+    .repo-code-dropdown > summary,
+    .repo-file-picker > *
+  ) {
+  min-height: 48px;
+  border-color: transparent !important;
+}
+.repo-grid-filelist-sidebar
+  .repo-button-row
+  :is(.js-branch-tag-selector .button, .js-branch-tag-selector summary, .repo-code-dropdown > summary) {
+  padding-inline: 16px;
+}
+.repo-grid-filelist-sidebar .repo-button-row #new-pull-request {
+  width: 48px;
+}
+.repo-grid-filelist-sidebar
+  .repo-button-row
+  :is(.js-branch-tag-selector .button, .js-branch-tag-selector summary, #new-pull-request, .repo-file-picker > *):not(
+    :hover
+  ) {
+  background: transparent;
+}
+.repo-grid-filelist-sidebar .repository-summary {
+  padding-inline: 16px;
+  align-items: center;
+}
+.page-content.repository #repo-files-table {
+  background: var(--carbon-tile);
+  border: 0 !important;
+  margin-top: 0 !important;
+}
+#repo-files-table .repo-file-last-commit {
+  background: var(--carbon-head) !important;
+  min-height: 48px;
+  padding-inline: 16px !important;
+}
+#repo-files-table .repo-file-item > .repo-file-cell {
+  background: var(--carbon-tile);
+  border: 0 !important;
+  border-bottom: 1px solid var(--color-light-border) !important;
+  min-height: 48px;
+  padding-block: 13px !important;
+}
+#repo-files-table .repo-file-item:hover > .repo-file-cell {
+  background: var(--carbon-tile-hover);
+}
+#repo-files-table .repo-file-item > .repo-file-cell:first-child {
+  padding-left: 16px !important;
+}
+#repo-files-table .repo-file-item > .repo-file-cell:last-child {
+  padding-right: 16px !important;
+}
+
+.repo-grid-filelist-sidebar .repo-button-row-right > :not(.repo-code-dropdown) :is(summary, .button),
+.repo-grid-filelist-sidebar .repo-button-row-right > :is(.ui.dropdown, .button) {
+  min-height: 48px;
+  background: transparent;
+  border-color: transparent !important;
+  box-shadow: none;
+}
+.repo-grid-filelist-sidebar .repo-button-row-right > :not(.repo-code-dropdown) :is(summary, .button):hover {
+  background: var(--carbon-tile-hover);
+}
+
+/* Repository: file and README panes without a frame, a 48 pixel header bar. */
+.page-content.repository .non-diff-file-content > .file-header {
+  min-height: 48px;
+  padding-block: 0 !important;
+  background: var(--carbon-head) !important;
+  border: 0 !important;
+}
+.page-content.repository .non-diff-file-content > .ui.attached.segment {
+  border: 0 !important;
+  background: var(--carbon-tile);
+}
+.page-content.repository .non-diff-file-content .file-view.markup {
+  padding: 32px !important;
+}
+.page-content.repository .non-diff-file-content .file-view.markup :is(pre, code) {
+  background: var(--color-body);
+}
+.page-content.repository #readme {
+  margin-top: 32px;
+}
+.page-content.repository #repo-file-commit-box {
+  background: var(--carbon-tile) !important;
+  border: 0 !important;
+  min-height: 48px;
+  margin-bottom: 1px !important;
+}
+
+/* Repository: side information as tiles. */
+.repo-grid-filelist-sidebar :is(.repo-home-sidebar-top, .repo-home-sidebar-bottom) {
+  background: var(--carbon-tile);
+  padding: 16px !important;
+  border: 0;
+}
+.repo-grid-filelist-sidebar .repo-home-sidebar-bottom {
+  margin-top: 1px !important;
+}
+.repo-grid-filelist-sidebar .repo-home-sidebar-bottom > :first-child {
+  border-top: 0 !important;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+.repo-home-sidebar-header,
+.repo-home-sidebar-header * {
+  font-size: 0.875rem !important;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .repo-grid-filelist-sidebar .repo-button-row,
+  .repo-grid-filelist-sidebar .repo-button-row > div {
+    flex-wrap: nowrap !important;
+  }
+  .repo-grid-filelist-sidebar .repo-button-row-right > * {
+    min-height: 48px;
+  }
+  .repo-grid-filelist-sidebar .repo-button-row #new-pull-request {
+    display: none;
+  }
+  .page-content.repository .non-diff-file-content > .file-header {
+    overflow: visible;
+    padding-block: 8px !important;
+  }
+  .page-content.repository .file-header .file-info {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+}
+
+/* Source browser: file tree as the side navigation of IBM Docs, blue bar on the open file. */
+.repo-source-browser .repo-source-panel {
+  background: var(--carbon-tile);
+}
+.repo-source-panel .repo-source-tree {
+  margin-inline: -16px;
+}
+.repo-source-panel .file-tree-items .item,
+.repo-source-panel .file-tree-items a {
+  border-radius: 0 !important;
+}
+.repo-source-panel .file-tree-items :is(.active, .selected, [aria-current="page"], [aria-current="true"]) {
+  background: var(--color-active) !important;
+  box-shadow: inset 3px 0 0 #0f62fe;
+  font-weight: 600;
+}
+
+/* Front page: search banner, then three columns as on the GitHub home. */
+/* Sizes are in pixels: the root size of Forgejo is 14px, so rem gives smaller text than Carbon specifies. */
+.page-content.home.carbon {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.carbon-in {
+  max-width: 1376px;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+:is(.page-content.home, .github-home) .carbon-band {
+  margin: 0;
+  padding-bottom: 40px;
+}
+:is(.page-content.home, .github-home) .carbon-band h1 {
+  padding-bottom: 28px;
+}
+:is(.page-content.home, .github-home) .carbon-band p {
+  font-size: 16px;
+}
+.carbon-search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  max-width: 832px;
+}
+.carbon-search input {
+  flex: 1 1 288px;
+  height: 48px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 16px;
+  color: #f4f4f4;
+  background: #393939;
+  border: 0;
+  border-bottom: 1px solid #8d8d8d;
+}
+.carbon-search input:focus {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+.carbon-search button {
+  min-height: 48px;
+  padding: 0 24px;
+  font: inherit;
+  font-size: 14px;
+  color: #ffffff;
+  background: #0f62fe;
+  border: 0;
+  cursor: pointer;
+}
+.carbon-search button:hover {
+  background: #0050e6;
+}
+.carbon-search button + button {
+  background: #6f6f6f;
+}
+.carbon-search button + button:hover {
+  background: #5e5e5e;
+}
+.carbon-cols {
+  display: grid;
+  grid-template-columns: 288px minmax(0, 1fr) 288px;
+  gap: 40px;
+  padding-block: 32px 64px;
+}
+:is(.page-content.home, .github-home) .carbon-cols h2 {
+  font-size: 14px;
+  line-height: 1.29;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+:is(.page-content.home, .github-home) .carbon-cols section + section {
+  margin-top: 40px;
+}
+.carbon-cols ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.carbon-side input {
+  width: 100%;
+  height: 40px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--color-text);
+  background: var(--carbon-tile);
+  border: 0;
+  border-bottom: 1px solid var(--color-input-border);
+}
+.carbon-side input:focus {
+  outline: 2px solid var(--carbon-focus);
+  outline-offset: -2px;
+}
+:is(.page-content.home, .github-home) .carbon-side li a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 16px;
+  font-size: 14px;
+  line-height: 1.29;
+  color: var(--color-text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-light-border);
+}
+:is(.page-content.home, .github-home) .carbon-side li a:hover {
+  background: var(--carbon-tile-hover);
+}
+.carbon-side li a span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.carbon-side li a span + span {
+  flex: none;
+  color: var(--color-text-light-1);
+  font-size: 13px;
+}
+.carbon-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+}
+.carbon-tiles > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 136px;
+  padding: 16px;
+  background: var(--carbon-tile);
+}
+.carbon-tiles > li:hover {
+  background: var(--carbon-tile-hover);
+}
+:is(.page-content.home, .github-home) .carbon-tiles a {
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--color-text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.carbon-tiles a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.carbon-tiles a:focus-visible {
+  outline: 0;
+}
+.carbon-tiles li:focus-within {
+  outline: 2px solid var(--carbon-focus);
+  outline-offset: -2px;
+}
+.carbon-tiles p {
+  font-size: 14px;
+  line-height: 1.43;
+  margin: 4px 0 16px;
+  color: var(--color-text-light-1);
+}
+.carbon-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-top: auto;
+  font-size: 13px;
+  line-height: 1.33;
+  letter-spacing: 0.32px;
+  color: var(--color-text-light-1);
+}
+.carbon-meta::after {
+  content: "\2192";
+  font-size: 20px;
+  line-height: 1;
+  color: var(--carbon-link);
+}
+:is(.page-content.home, .github-home) .carbon-feed h3 {
+  font-size: 13px;
+  line-height: 1.33;
+  letter-spacing: 0.32px;
+  font-weight: 400;
+  margin: 20px 0 0;
+  padding-bottom: 8px;
+  color: var(--color-text-light-1);
+  border-bottom: 1px solid var(--color-light-border);
+}
+:is(.page-content.home, .github-home) .carbon-feed h3:first-child {
+  margin-top: 0;
+}
+.carbon-feed li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-light-border);
+}
+:is(.page-content.home, .github-home) .carbon-feed li a {
+  color: var(--color-text);
+}
+:is(.page-content.home, .github-home) .carbon-feed li a:hover {
+  color: var(--carbon-link);
+}
+.carbon-feed li > a:first-child {
+  font-size: 14px;
+  line-height: 1.43;
+  overflow-wrap: anywhere;
+}
+:is(.page-content.home, .github-home) .carbon-feed li .sha {
+  font-family: var(--fonts-monospace);
+  font-size: 13px;
+  line-height: 1.67;
+  color: var(--carbon-link);
+}
+:is(.page-content.home, .github-home) .carbon-feed li .repo {
+  grid-column: 1;
+  font-size: 13px;
+  line-height: 1.33;
+  color: var(--color-text-light-1);
+}
+.carbon-owner {
+  background: var(--carbon-tile);
+}
+.carbon-owner img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.carbon-owner strong {
+  display: block;
+  padding: 16px 16px 12px;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 400;
+}
+:is(.page-content.home, .github-home) .carbon-links li a {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 16px;
+  font-size: 14px;
+  line-height: 1.29;
+  color: var(--carbon-link);
+  border-top: 1px solid var(--color-light-border);
+}
+.carbon-links li a::after {
+  content: "\2192";
+}
+:is(.page-content.home, .github-home) .carbon-links li a:hover {
+  background: var(--carbon-tile-hover);
+  text-decoration: none;
+}
+.carbon-langs li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 14px;
+  line-height: 1.43;
+  margin-bottom: 12px;
+}
+.carbon-langs i {
+  grid-column: 1 / -1;
+  height: 4px;
+  margin-top: 4px;
+  background: linear-gradient(#0f62fe, #0f62fe) 0 / var(--part) 100% no-repeat var(--color-light-border);
+}
+.carbon-note {
+  color: var(--color-text-light-1);
+  font-size: 14px;
+}
+.carbon-cols [hidden] {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .carbon-cols {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  .carbon-rail {
+    grid-column: 2;
+  }
+  .carbon-owner img {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .carbon-in {
+    padding-inline: 16px;
+  }
+  .carbon-cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .carbon-rail {
+    grid-column: 1;
+  }
+  .carbon-side {
+    order: 2;
+  }
+  .carbon-rail {
+    order: 3;
+  }
+  .carbon-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-content.explore .carbon-band overflow-menu.secondary-nav {
+    width: calc(100% - 16px) !important;
+  }
+}
+
+/* Dashboard pages (home, issues, pull requests, milestones): grey side navigation, full-width dark banner. */
+.theme-sidebar-layout > .theme-sidebar {
+  background: var(--carbon-tile);
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones) .theme-sidebar-content {
+  padding-inline: 0 !important;
+  overflow-x: hidden;
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+  .theme-sidebar-content
+  > :not(nav, hr) {
+  padding-inline: 8px;
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones) .theme-sidebar-content > nav {
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones) .theme-sidebar-content > nav a {
+  min-height: 40px;
+  margin: 0 !important;
+  padding-inline: 16px !important;
+  border-radius: 0 !important;
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+  .theme-sidebar-content
+  > nav
+  a:is(.active, .active:hover) {
+  background: var(--carbon-head) !important;
+  box-shadow: inset 3px 0 0 #0f62fe !important;
+  font-weight: 600;
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+  .theme-sidebar-content
+  > nav
+  a::before {
+  display: none !important;
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+  > .ui.container.theme-sidebar-main.theme-sidebar-main {
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 32px 64px !important;
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+  > .ui.container.theme-sidebar-main.theme-sidebar-main
+  :is(.carbon-band, .theme-list-heading) {
+  @dark-tokens;
+  background: #161616;
+  color: #f4f4f4;
+  margin: 0 -32px 32px !important;
+  padding: 40px 32px !important;
+  border: 0 !important;
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+  > .ui.container.theme-sidebar-main.theme-sidebar-main
+  .carbon-band
+  .theme-list-heading {
+  margin: 0 0 28px !important;
+  padding: 0 !important;
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+  > .ui.container.theme-sidebar-main.theme-sidebar-main
+  .theme-list-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+  > .ui.container.theme-sidebar-main.theme-sidebar-main
+  .theme-list-title
+  h1 {
+  padding: 0;
+  font-family: var(--carbon-serif) !important;
+  font-size: clamp(28px, 4vw, 37px) !important;
+  line-height: 1.2 !important;
+  font-weight: 300 !important;
+  color: #f4f4f4;
+}
+
+/* Home for signed-in users: tiles, activity. */
+.github-home-main > .carbon-cols {
+  display: block;
+  padding: 0 0 32px;
+}
+.github-home-main > .carbon-cols:not(:has(section:not([hidden]))) {
+  display: none;
+}
+.github-home .carbon-tiles {
+  grid-template-columns: repeat(auto-fill, minmax(max(260px, 30%), 1fr));
+}
+.github-home .carbon-feed ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.carbon-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.carbon-heading a {
+  font-size: 14px;
+  color: var(--carbon-link);
+}
+.github-home .github-home-section-title {
+  font-size: 14px !important;
+  font-weight: 600;
+}
+.github-home .theme-heatmap .vch__container {
+  background: none;
+  border: 0 !important;
+  padding-inline: 0 !important;
+}
+.github-home .theme-heatmap .vch__day__square {
+  rx: 0;
+  ry: 0;
+}
+
+/* Lists on the dashboard pages: 48 pixel search field and header bar, rows as a Carbon data table. */
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+  > .ui.container.theme-sidebar-main.theme-sidebar-main
+  :is(.issue-list-search, .theme-box-list-search)
+  :is(.theme-search-field, .theme-search-submit) {
+  min-height: 48px;
+  border: 0 !important;
+  background: var(--carbon-tile) !important;
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+  > .ui.container.theme-sidebar-main.theme-sidebar-main
+  :is(.issue-list-search, .theme-box-list-search)
+  .theme-search-field {
+  border-bottom: 1px solid var(--color-input-border) !important;
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+  > .ui.container.theme-sidebar-main.theme-sidebar-main
+  :is(.issue-list-search, .theme-box-list-search)
+  .theme-search-field
+  :is(.theme-search-input-wrap, .theme-search-highlight, input) {
+  height: 47px;
+  line-height: 47px;
+  background: transparent !important;
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+  > .ui.container.theme-sidebar-main.theme-sidebar-main
+  :is(.issue-list-toolbar, .theme-box-list-header) {
+  min-height: 48px;
+  background: var(--carbon-head) !important;
+  border: 0 !important;
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+  > .ui.container.theme-sidebar-main.theme-sidebar-main
+  :is(#issue-list, .theme-box-list) {
+  background: var(--carbon-tile);
+  border: 0 !important;
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+  > .ui.container.theme-sidebar-main.theme-sidebar-main
+  :is(#issue-list > .flex-item, .theme-box-list-row, .theme-feed-item) {
+  background: var(--carbon-tile);
+  border-bottom: 1px solid var(--color-light-border) !important;
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+  > .ui.container.theme-sidebar-main.theme-sidebar-main
+  :is(#issue-list > .flex-item, .theme-box-list-row, .theme-feed-item):hover {
+  background: var(--carbon-tile-hover);
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+  > .ui.container.theme-sidebar-main.theme-sidebar-main
+  a.author,
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+  > .ui.container.theme-sidebar-main.theme-sidebar-main
+  a.author
+  * {
+  background: none !important;
+  box-shadow: none !important;
+  outline: 0;
+  text-decoration: none !important;
+  color: inherit !important;
+}
+.page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+  > .ui.container.theme-sidebar-main.theme-sidebar-main
+  .theme-empty {
+  border: 0 !important;
+  background: var(--carbon-tile);
+}
+@media (max-width: 767px) {
+  .page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+    > .ui.container.theme-sidebar-main.theme-sidebar-main {
+    padding-inline: 16px !important;
+  }
+  .page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+    > .ui.container.theme-sidebar-main.theme-sidebar-main
+    :is(.carbon-band, .theme-list-heading) {
+    margin-inline: -16px !important;
+    padding: 32px 16px !important;
+  }
+  .page-content.theme-sidebar-layout:is(.github-home, .dashboard-issue-list, .milestones)
+    > .ui.container.theme-sidebar-main.theme-sidebar-main
+    .carbon-band
+    .theme-list-heading {
+    margin-inline: 0 !important;
+    padding: 0 !important;
+  }
+}
