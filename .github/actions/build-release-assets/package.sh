@@ -44,3 +44,9 @@ tar -zcf dist/theme-github-wording.tar.gz -C dist/github-wording templates
 
 # The optional Carbon look extracts over the base themes and the templates.
 tar -zcf dist/theme-carbon.tar.gz -C dist/carbon templates public
+
+# Everything the Carbon look needs in one archive, which extracts into Forgejo's custom directory. Carbon goes last
+# because it replaces some of the templates.
+cp dist/theme-github-{auto,light,dark,soft-dark}.css "$template_stage/public/assets/css/"
+cp -R dist/carbon/templates dist/carbon/public "$template_stage/"
+tar -zcf dist/forgejo-carbon-theme.tar.gz -C "$template_stage" templates public
