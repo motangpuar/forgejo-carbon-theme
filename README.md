@@ -1,24 +1,20 @@
-<h1 align="center">
-  <p>Forgejo GitHub Theme</p>
-  <img src="https://img.shields.io/github/issues-raw/whereareiam/forgejo-github-theme?style=for-the-badge&labelColor=25292e&color=1a7f37">
-  <img src="https://img.shields.io/github/issues-closed-raw/whereareiam/forgejo-github-theme?style=for-the-badge&labelColor=25292e&color=8250df">
-  <img src="https://img.shields.io/github/downloads/whereareiam/forgejo-github-theme/total?style=for-the-badge&labelColor=25292e&color=1f6feb">
-  <img src="https://img.shields.io/github/downloads/whereareiam/forgejo-github-theme/latest/total?style=for-the-badge&labelColor=25292e&color=238636">
-</h1>
+<h1 align="center">Forgejo Carbon Theme</h1>
 
 <h4 align="center">
 
-A Forgejo theme that pursues GitHub style not only in colors but also in styling details.
+An IBM Carbon look for Forgejo, on top of a theme that follows GitHub's layout.
 
 </h4>
 
-![Dashboard](.github/assets/screenshots/dashboard.png)
+![Ten pages of the Carbon theme, light and dark](docs/images/carbon.gif)
+
+**[All screenshots](docs/README.md)**: 29 pages in light and dark, 9 of them on a phone too. **[Install it](#carbon)**
 
 > [!NOTE]
 >
-> This fork adds an optional **IBM Carbon look** on the `carbon` branch, on top of release 1.9.0. See [Carbon](#carbon).
-> Everything else is the work of
-> [whereareiam/forgejo-github-theme](https://github.com/whereareiam/forgejo-github-theme).
+> This is a fork of [whereareiam/forgejo-github-theme](https://github.com/whereareiam/forgejo-github-theme), release
+> 1.9.0. The fork adds the Carbon look. The GitHub themes, the templates and the build are the work of that project. IBM
+> did not make or endorse this theme.
 
 ## Compatibility
 
@@ -259,9 +255,7 @@ add-on, extract `theme-github-templates.tar.gz` again and restart Forgejo.
 The Carbon pack restyles the theme after the [IBM Carbon Design System](https://carbondesignsystem.com): black header,
 square corners, IBM Plex, one blue. It is not made or endorsed by IBM. Tested on Forgejo 17.0.5.
 
-| Explore, light                                                  | Repository, dark                                               |
-| --------------------------------------------------------------- | -------------------------------------------------------------- |
-| ![Explore](.github/assets/screenshots/carbon-explore-light.png) | ![Repository](.github/assets/screenshots/carbon-repo-dark.png) |
+See the [screenshots](docs/README.md).
 
 - Dark banners with Plex Serif titles on Home, Explore, profiles, repositories, issues, pull requests and milestones.
 - Home for visitors: search, public repositories, latest commits, languages and container images.

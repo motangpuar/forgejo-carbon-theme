@@ -216,6 +216,7 @@ summary:focus-visible {
 
 /* Dark banner that opens the front page, the explore pages and profiles. */
 .carbon-band {
+  display: flow-root;
   @dark-tokens;
   background: #161616;
   color: #f4f4f4;
