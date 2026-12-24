@@ -81,6 +81,7 @@
 					</div>
 					<div class="ui attached table segment teams">
 						{{range .Teams}}
+							{{if or $.IsOrganizationOwner (index $.DoerIsMember .ID)}}
 							<div class="item">
 								<a href="{{$.OrgLink}}/teams/{{.LowerName | PathEscape}}"><strong class="team-name">{{.Name}}</strong></a>
 								<p class="org-team-meta">
@@ -88,6 +89,7 @@
 									{{.NumRepos}} {{ctx.Locale.Tr "org.lower_repositories"}}
 								</p>
 							</div>
+						{{end}}
 						{{end}}
 					</div>
 					{{if .IsOrganizationOwner}}
